@@ -1,0 +1,36 @@
+# Dependencies (covers root and server/node_modules)
+node_modules/
+
+# Environment variables (keeps .env.example safe)
+.env
+.env.*
+!.env.example
+
+# Vite & TypeScript build outputs
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor & Windows OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+Thumbs.db
+desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Cache & Testing
+.eslintcache
+.cache/
+coverage/

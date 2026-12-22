@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme {
+  --color-vanilla: #EAE2B7;
+  --color-vanilla-light: #F5F0D6;
+  --color-vanilla-dark: #DDD29B;
+  --color-sunflower: #FCBF49;
+  --color-flag-red: #D62828;
+  --color-deep-space: #003049;
+  --color-deep-space-light: #0A4668;
+  --color-burnt-orange: #D95816;
+  --color-burnt-orange-dark: #B5440E;
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Poppins", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-vanilla);
+    color: var(--color-deep-space);
+    font-family: var(--font-body);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-vanilla);
+    color: var(--color-deep-space);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-burnt-orange);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle paper/grain texture inspired by Moodboard V1 */
+.grain-surface {
+  position: relative;
+}
+
+.grain-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: radial-gradient(#003049 0.75px, transparent 0.75px);
+  background-size: 10px 10px;
+}
+
+/* Repeating cultural wave pattern */
+.wave-pattern-bg {
+  background-color: #D95816;
+  background-image:
+    radial-gradient(circle at 100% 150%, #D95816 24%, #FCBF49 24%, #FCBF49 26%, #D95816 26%, #D95816 36%, #EAE2B7 36%, #EAE2B7 38%, transparent 38%),
+    radial-gradient(circle at 0 150%, #D95816 24%, #FCBF49 24%, #FCBF49 26%, #D95816 26%, #D95816 36%, #EAE2B7 36%, #EAE2B7 38%, transparent 38%),
+    radial-gradient(circle at 50% 100%, #D62828 10%, #EAE2B7 10%, #EAE2B7 12%, #D62828 12%, #D62828 24%, #FCBF49 24%, #FCBF49 26%, #D62828 26%);
+  background-size: 80px 40px;
+}
+
+.card-editorial {
+  border: 2px solid #003049;
+  box-shadow: 4px 4px 0 #003049;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card-editorial:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 #003049;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes cloudDriftSlow {
+  0% { transform: translateX(-18px); opacity: 0.78; }
+  50% { transform: translateX(26px); opacity: 0.96; }
+  100% { transform: translateX(-18px); opacity: 0.78; }
+}
+
+@keyframes cloudDriftFast {
+  0% { transform: translateX(22px); opacity: 0.65; }
+  50% { transform: translateX(-28px); opacity: 0.92; }
+  100% { transform: translateX(22px); opacity: 0.65; }
+}
+
+@keyframes pineSway {
+  0%, 100% { transform: rotate(-1.8deg) translateX(0px); }
+  50% { transform: rotate(2.4deg) translateX(4px); }
+}
+
+@keyframes pineSwayReverse {
+  0%, 100% { transform: rotate(2deg) translateX(2px); }
+  50% { transform: rotate(-2.2deg) translateX(-3px); }
+}
+
+@keyframes waveFlow {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -120; }
+}
+
+@keyframes waveDrift {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  50% { transform: translateX(-10px) translateY(-2px); }
+}
+
+@keyframes windStreak {
+  0% { transform: translateX(-120px) translateY(0px); opacity: 0; }
+  20% { opacity: 0.55; }
+  80% { opacity: 0.35; }
+  100% { transform: translateX(420px) translateY(-10px); opacity: 0; }
+}
+
+@keyframes leafDrift {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.8; }
+  85% { opacity: 0.6; }
+  100% { transform: translate(-180px, 65px) rotate(-140deg); opacity: 0; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 14s ease-in-out infinite;
+}
+
+.animate-cloud-fast {
+  animation: cloudDriftFast 11s ease-in-out infinite;
+}
+
+.animate-pine-sway {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: pineSway 5.5s ease-in-out infinite;
+}
+
+.animate-pine-sway-alt {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  animation: pineSwayReverse 6.8s ease-in-out infinite;
+}
+
+.animate-wave-flow {
+  animation: waveFlow 7s linear infinite;
+}
+
+.animate-wave-drift {
+  animation: waveDrift 8s ease-in-out infinite;
+}
+
+.animate-wind-streak-1 {
+  animation: windStreak 7.5s ease-in-out infinite;
+}
+
+.animate-wind-streak-2 {
+  animation: windStreak 9.5s ease-in-out 2.5s infinite;
+}
+
+.animate-leaf-1 {
+  animation: leafDrift 8s ease-in-out infinite;
+}
+
+.animate-leaf-2 {
+  animation: leafDrift 10s ease-in-out 3s infinite;
+}
+
+.animate-leaf-3 {
+  animation: leafDrift 9s ease-in-out 5.5s infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-editorial,
+  .card-editorial:hover,
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
